@@ -110,6 +110,20 @@
             Console.WriteLine();
             #endregion
 
+
+            #region k. Shipment[] with mixed types
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Printing Using Shipment[]...");
+            Console.WriteLine();
+
+            Shipment[] mixedShipments = { standardShipment, expressShipment, internationalShipment };
+            foreach (Shipment currentShipment in mixedShipments)
+            {
+                currentShipment.PrintShipment();
+                Console.WriteLine();
+            }
+            Console.WriteLine("==========================================");
+            #endregion
             #region Helper methods
             static Driver ReadDriver()
             {
