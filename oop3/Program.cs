@@ -78,6 +78,24 @@
             deliveryCenter.PrintAllShipments();
             #endregion
 
+            #region i. DeliveryHelper.PrintShipmentDetails() for each shipment
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Printing Using DeliveryHelper...");
+            Console.WriteLine();
+
+            DeliveryHelper.PrintShipmentDetails(standardShipment);
+            Console.WriteLine("Standard Shipment Printed Successfully.");
+            Console.WriteLine();
+
+            DeliveryHelper.PrintShipmentDetails(expressShipment);
+            Console.WriteLine("Express Shipment Printed Successfully.");
+            Console.WriteLine();
+
+            DeliveryHelper.PrintShipmentDetails(internationalShipment);
+            Console.WriteLine("International Shipment Printed Successfully.");
+            Console.WriteLine();
+            #endregion
+
             #region Helper methods
             static Driver ReadDriver()
             {
