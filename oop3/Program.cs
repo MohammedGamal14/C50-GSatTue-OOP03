@@ -18,6 +18,19 @@
                ExpressShipment version. */
             #endregion
 
+            #region Q2
+            /* a) What is the purpose of the sealed keyword when applied to a class?
+               Answer: It prevents any other class from inheriting from it.
+
+               b) What is the difference between a sealed class and a sealed method?
+               Answer: A sealed class cannot be inherited at all. A sealed method (it must be an
+               override) can not be overridden again, but its class can still be inherited.
+
+               c) Can a sealed method be overridden? Why?
+               Answer: No. sealed stops the override chain on purpose, to keep that behavior
+               fixed in all the classes below. */
+            #endregion
+
 
         }
     }
