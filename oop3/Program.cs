@@ -125,6 +125,7 @@
             Console.WriteLine("==========================================");
             #endregion
 
+
             #region l. Sealed class and sealed method
             // Sealed class: CompletedShipment can be used, but nothing can inherit from it.
             CompletedShipment completedShipment = new CompletedShipment(
@@ -132,75 +133,88 @@
             completedShipment.PrintShipment();
             Console.WriteLine();
 
-            #region Helper methods
-            static Driver ReadDriver()
-            {
-                int driverId = InputHelper.ReadPositiveInt("Driver Id: ");
-                string fullName = InputHelper.ReadNonEmptyString("Full Name: ");
-                string phoneNumber = InputHelper.ReadNonEmptyString("Phone Number: ");
-                return new Driver(driverId, fullName, phoneNumber);
-            }
+            // class MyShipment : CompletedShipment { }   // compile-time error: CompletedShipment is sealed
 
-            static DeliveryAddress ReadAddress()
-            {
-                string city = InputHelper.ReadNonEmptyString("City: ");
-                string street = InputHelper.ReadNonEmptyString("Street: ");
-                int buildingNumber = InputHelper.ReadPositiveInt("Building Number: ");
-                return new DeliveryAddress(city, street, buildingNumber);
-            }
+            // Sealed method: PriorityInternationalShipment seals GenerateCustomsReport().
+            PriorityInternationalShipment priorityShipment = new PriorityInternationalShipment(
+                "SH200", "Medicine", 1, 90, new DeliveryAddress("Cairo", "Tahrir Street", 15),
+                "France", 50);
+            priorityShipment.GenerateCustomsReport();
 
-            static StandardShipment ReadStandardShipment()
-            {
-                string trackingCode = InputHelper.ReadNonEmptyString("Tracking Code: ");
-                string description = InputHelper.ReadNonEmptyString("Description: ");
-                decimal weight = InputHelper.ReadPositiveDecimal("Weight: ");
-                decimal deliveryFee = InputHelper.ReadPositiveDecimal("Delivery Fee: ");
-                DeliveryAddress destination = ReadAddress();
-                Console.WriteLine();
-
-                return new StandardShipment(trackingCode, description, weight, deliveryFee, destination);
-            }
-
-            static ExpressShipment ReadExpressShipment()
-            {
-                string trackingCode = InputHelper.ReadNonEmptyString("Tracking Code: ");
-                string description = InputHelper.ReadNonEmptyString("Description: ");
-                decimal weight = InputHelper.ReadPositiveDecimal("Weight: ");
-                decimal deliveryFee = InputHelper.ReadPositiveDecimal("Delivery Fee: ");
-                DeliveryAddress destination = ReadAddress();
-                decimal extraFee = InputHelper.ReadNonNegativeDecimal("Extra Fee: ");
-                Console.WriteLine();
-
-                return new ExpressShipment(trackingCode, description, weight, deliveryFee, destination, extraFee);
-            }
-
-            static InternationalShipment ReadInternationalShipment()
-            {
-                string trackingCode = InputHelper.ReadNonEmptyString("Tracking Code: ");
-                string description = InputHelper.ReadNonEmptyString("Description: ");
-                decimal weight = InputHelper.ReadPositiveDecimal("Weight: ");
-                decimal deliveryFee = InputHelper.ReadPositiveDecimal("Delivery Fee: ");
-                DeliveryAddress destination = ReadAddress();
-                string destinationCountry = InputHelper.ReadNonEmptyString("Destination Country: ");
-                decimal customsFee = InputHelper.ReadNonNegativeDecimal("Customs Fee: ");
-                Console.WriteLine();
-
-                return new InternationalShipment(trackingCode, description, weight, deliveryFee,
-                                                 destination, destinationCountry, customsFee);
-            }
-
-            static void AddToCenter(DeliveryCenter deliveryCenter, Shipment shipment)
-            {
-                if (deliveryCenter.AddShipment(shipment))
-                {
-                    Console.WriteLine("Shipment Added Successfully.");
-                }
-                else
-                {
-                    Console.WriteLine("Delivery center is full.");
-                }
-            }
+            // A class that inherits from PriorityInternationalShipment can NOT do this:
+            // public override void GenerateCustomsReport() { }   // compile-time error: the method is sealed
             #endregion
+
+
         }
+        #region Helper methods
+        static Driver ReadDriver()
+        {
+            int driverId = InputHelper.ReadPositiveInt("Driver Id: ");
+            string fullName = InputHelper.ReadNonEmptyString("Full Name: ");
+            string phoneNumber = InputHelper.ReadNonEmptyString("Phone Number: ");
+            return new Driver(driverId, fullName, phoneNumber);
+        }
+
+        static DeliveryAddress ReadAddress()
+        {
+            string city = InputHelper.ReadNonEmptyString("City: ");
+            string street = InputHelper.ReadNonEmptyString("Street: ");
+            int buildingNumber = InputHelper.ReadPositiveInt("Building Number: ");
+            return new DeliveryAddress(city, street, buildingNumber);
+        }
+
+        static StandardShipment ReadStandardShipment()
+        {
+            string trackingCode = InputHelper.ReadNonEmptyString("Tracking Code: ");
+            string description = InputHelper.ReadNonEmptyString("Description: ");
+            decimal weight = InputHelper.ReadPositiveDecimal("Weight: ");
+            decimal deliveryFee = InputHelper.ReadPositiveDecimal("Delivery Fee: ");
+            DeliveryAddress destination = ReadAddress();
+            Console.WriteLine();
+
+            return new StandardShipment(trackingCode, description, weight, deliveryFee, destination);
+        }
+
+        static ExpressShipment ReadExpressShipment()
+        {
+            string trackingCode = InputHelper.ReadNonEmptyString("Tracking Code: ");
+            string description = InputHelper.ReadNonEmptyString("Description: ");
+            decimal weight = InputHelper.ReadPositiveDecimal("Weight: ");
+            decimal deliveryFee = InputHelper.ReadPositiveDecimal("Delivery Fee: ");
+            DeliveryAddress destination = ReadAddress();
+            decimal extraFee = InputHelper.ReadNonNegativeDecimal("Extra Fee: ");
+            Console.WriteLine();
+
+            return new ExpressShipment(trackingCode, description, weight, deliveryFee, destination, extraFee);
+        }
+
+        static InternationalShipment ReadInternationalShipment()
+        {
+            string trackingCode = InputHelper.ReadNonEmptyString("Tracking Code: ");
+            string description = InputHelper.ReadNonEmptyString("Description: ");
+            decimal weight = InputHelper.ReadPositiveDecimal("Weight: ");
+            decimal deliveryFee = InputHelper.ReadPositiveDecimal("Delivery Fee: ");
+            DeliveryAddress destination = ReadAddress();
+            string destinationCountry = InputHelper.ReadNonEmptyString("Destination Country: ");
+            decimal customsFee = InputHelper.ReadNonNegativeDecimal("Customs Fee: ");
+            Console.WriteLine();
+
+            return new InternationalShipment(trackingCode, description, weight, deliveryFee,
+                                             destination, destinationCountry, customsFee);
+        }
+
+        static void AddToCenter(DeliveryCenter deliveryCenter, Shipment shipment)
+        {
+            if (deliveryCenter.AddShipment(shipment))
+            {
+                Console.WriteLine("Shipment Added Successfully.");
+            }
+            else
+            {
+                Console.WriteLine("Delivery center is full.");
+            }
+        }
+        #endregion
     }
 }
