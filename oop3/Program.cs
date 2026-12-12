@@ -48,7 +48,16 @@
             deliveryCenter.Driver = driver;
             #endregion
 
+            #region d, e, f. Create the three shipments
+            Console.WriteLine("--- Standard Shipment Data ---");
+            StandardShipment standardShipment = ReadStandardShipment();
 
+            Console.WriteLine("--- Express Shipment Data ---");
+            ExpressShipment expressShipment = ReadExpressShipment();
+
+            Console.WriteLine("--- International Shipment Data ---");
+            InternationalShipment internationalShipment = ReadInternationalShipment();
+            #endregion
 
 
             #region Helper methods
