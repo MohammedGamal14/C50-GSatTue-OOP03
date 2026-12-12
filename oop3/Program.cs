@@ -66,6 +66,18 @@
             Console.WriteLine();
             #endregion
 
+            #region h. Print all shipments using PrintAllShipments()
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Delivery Center : " + deliveryCenter.CenterName);
+            Console.WriteLine("==========================================");
+            Console.WriteLine();
+            Console.WriteLine("Driver : " + deliveryCenter.Driver!.FullName);
+            Console.WriteLine();
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine();
+            deliveryCenter.PrintAllShipments();
+            #endregion
+
             #region Helper methods
             static Driver ReadDriver()
             {
