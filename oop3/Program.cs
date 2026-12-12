@@ -38,6 +38,11 @@
             Console.WriteLine();
             #endregion
 
+            #region b. Create a DeliveryCenter
+            DeliveryCenter deliveryCenter = new DeliveryCenter();
+            deliveryCenter.CenterName = InputHelper.ReadNonEmptyString("Enter Delivery Center Name: ");
+            Console.WriteLine();
+            #endregion
 
 
 
