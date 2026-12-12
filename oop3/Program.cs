@@ -59,6 +59,12 @@
             InternationalShipment internationalShipment = ReadInternationalShipment();
             #endregion
 
+            #region g. Add all shipments to the DeliveryCenter
+            AddToCenter(deliveryCenter, standardShipment);
+            AddToCenter(deliveryCenter, expressShipment);
+            AddToCenter(deliveryCenter, internationalShipment);
+            Console.WriteLine();
+            #endregion
 
             #region Helper methods
             static Driver ReadDriver()
