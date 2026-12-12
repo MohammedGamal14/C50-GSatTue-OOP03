@@ -96,6 +96,20 @@
             Console.WriteLine();
             #endregion
 
+            #region j. Demonstrate both versions of UpdateWeight()
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Updating Weight...");
+            Console.WriteLine();
+            Console.WriteLine("Original Weight : " + standardShipment.Weight + " KG");
+
+            standardShipment.UpdateWeight(5);
+            Console.WriteLine("Updated Weight : " + standardShipment.Weight + " KG");
+
+            standardShipment.UpdateWeight(5, 0.5m);
+            Console.WriteLine("Updated Weight After Packing : " + standardShipment.Weight + " KG");
+            Console.WriteLine();
+            #endregion
+
             #region Helper methods
             static Driver ReadDriver()
             {
