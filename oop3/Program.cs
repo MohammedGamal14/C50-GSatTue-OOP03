@@ -124,6 +124,14 @@
             }
             Console.WriteLine("==========================================");
             #endregion
+
+            #region l. Sealed class and sealed method
+            // Sealed class: CompletedShipment can be used, but nothing can inherit from it.
+            CompletedShipment completedShipment = new CompletedShipment(
+                "SH100", "Books", 2, 40, new DeliveryAddress("Cairo", "Tahrir Street", 15));
+            completedShipment.PrintShipment();
+            Console.WriteLine();
+
             #region Helper methods
             static Driver ReadDriver()
             {
